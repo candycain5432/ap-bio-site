@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Biology — Unit 6 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;--bg2:#161b27;--bg3:#1e2538;--bg4:#252d44;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#e8eaf0;--text2:#9aa3b8;--text3:#6b7592;
+  --blue:#4d8ef8;--blue-dim:rgba(77,142,248,0.12);--blue-border:rgba(77,142,248,0.3);
+  --purple:#9b6bff;--purple-dim:rgba(155,107,255,0.12);--purple-border:rgba(155,107,255,0.3);
+  --teal:#2ec9a3;--teal-dim:rgba(46,201,163,0.12);--teal-border:rgba(46,201,163,0.3);
+  --amber:#f5a623;--amber-dim:rgba(245,166,35,0.12);--amber-border:rgba(245,166,35,0.3);
+  --red:#f05060;--red-dim:rgba(240,80,96,0.12);--red-border:rgba(240,80,96,0.3);
+  --green:#3dd68c;--green-dim:rgba(61,214,140,0.12);--green-border:rgba(61,214,140,0.3);
+  --radius:10px;--radius-lg:16px;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --sidebar-w:220px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── Sidebar (desktop) ── */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;z-index:200;padding:0 0 2rem;transition:transform .25s ease;}
+.logo{padding:1.5rem 1.25rem 1rem;border-bottom:1px solid var(--border);margin-bottom:.5rem;}
+.logo h1{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.05em;text-transform:uppercase;}
+.logo p{font-size:11px;color:var(--text3);margin-top:2px;}
+.nav-group{margin-bottom:.25rem;}
+.nav-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:.75rem 1.25rem .35rem;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:.5rem 1.25rem;font-size:13px;color:var(--text2);cursor:pointer;transition:all .15s;border-left:2px solid transparent;text-decoration:none;-webkit-tap-highlight-color:transparent;}
+.nav-item:hover,.nav-item:active{background:var(--bg3);color:var(--text);}
+.nav-item.active{background:var(--blue-dim);color:var(--blue);border-left-color:var(--blue);}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;flex-shrink:0;}
+.main{margin-left:var(--sidebar-w);padding:2rem 2.5rem;max-width:960px;}
+
+/* ── Overlay ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:150;backdrop-filter:blur(2px);}
+.overlay.active{display:block;}
+
+/* ── Mobile top header ── */
+.mob-header{display:none;position:fixed;top:0;left:0;right:0;height:52px;background:var(--bg2);border-bottom:1px solid var(--border);z-index:300;align-items:center;padding:0 1rem;gap:.75rem;}
+.mob-menu-btn{background:none;border:1px solid var(--border2);border-radius:8px;color:var(--text2);cursor:pointer;padding:6px 10px;font-size:18px;line-height:1;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
+.mob-title{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* ── Bottom nav (mobile) ── */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:300;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.bottom-nav-inner{display:flex;min-width:max-content;padding:0 4px;}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;cursor:pointer;color:var(--text3);font-size:10px;white-space:nowrap;border-top:2px solid transparent;-webkit-tap-highlight-color:transparent;transition:color .15s;}
+.bnav-item.active{color:var(--blue);border-top-color:var(--blue);}
+.bnav-icon{font-size:18px;line-height:1;}
+
+/* ── Sections ── */
+.section{display:none;animation:fadeIn .2s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* ── Typography ── */
+.page-title{font-size:clamp(20px,5vw,26px);font-weight:600;margin-bottom:.35rem;color:var(--text);}
+.page-sub{font-size:14px;color:var(--text2);margin-bottom:1.75rem;line-height:1.6;}
+h2{font-size:clamp(15px,4vw,18px);font-weight:600;margin:2rem 0 1rem;padding-top:2rem;border-top:1px solid var(--border);}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:0;}
+h3{font-size:14px;font-weight:600;margin-bottom:.6rem;color:var(--text);}
+p{font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:.6rem;}
+
+/* ── Cards ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem;}
+
+/* ── Mnemonic ── */
+.mnemonic{background:linear-gradient(135deg,var(--blue-dim),var(--purple-dim));border:1px solid var(--blue-border);border-radius:var(--radius);padding:.85rem 1rem;margin:.75rem 0;font-size:13px;color:var(--text);}
+.mnemonic strong{color:var(--blue);display:block;font-size:13px;margin-bottom:3px;}
+
+/* ── Badges ── */
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:500;margin:2px;}
+.b-blue{background:var(--blue-dim);color:var(--blue);border:1px solid var(--blue-border);}
+.b-purple{background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple-border);}
+.b-teal{background:var(--teal-dim);color:var(--teal);border:1px solid var(--teal-border);}
+.b-amber{background:var(--amber-dim);color:var(--amber);border:1px solid var(--amber-border);}
+.b-red{background:var(--red-dim);color:var(--red);border:1px solid var(--red-border);}
+.b-green{background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);}
+
+/* ── Tables — scrollable on mobile ── */
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.75rem 0;border-radius:var(--radius);border:1px solid var(--border);}
+.table-scroll table{margin:0;border:none;min-width:480px;}
+.table-scroll table th:first-child,.table-scroll table td:first-child{position:sticky;left:0;background:var(--bg3);z-index:1;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:.75rem 0;}
+th{text-align:left;padding:.55rem .85rem;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);background:var(--bg3);border-bottom:1px solid var(--border2);}
+td{padding:.55rem .85rem;color:var(--text2);border-bottom:1px solid var(--border);font-size:13px;}
+tr:last-child td{border-bottom:none;}
+
+/* ── Compare grid ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.75rem 0;}
+.compare-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;}
+.compare-box ul{padding-left:1.1rem;font-size:13px;color:var(--text2);line-height:1.85;}
+.compare-title{font-weight:600;font-size:13px;margin-bottom:.6rem;}
+
+/* ── Enzyme grid ── */
+.enzyme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin:.75rem 0;}
+.enzyme-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem;border-top:2px solid;}
+.enzyme-card .name{font-weight:600;font-size:13px;margin-bottom:4px;}
+.enzyme-card .role{font-size:12px;color:var(--text2);line-height:1.5;}
+.enzyme-card .hook{font-size:11px;color:var(--text3);margin-top:6px;font-style:italic;}
+
+/* ── SVG diagrams ── */
+.diagram-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem;margin:.75rem 0;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.diagram-wrap svg{display:block;min-width:320px;}
+svg text{font-family:var(--font);}
+
+/* ── Codon decoder ── */
+.codon-input{display:flex;gap:8px;margin:.75rem 0;flex-wrap:wrap;}
+.codon-input input{flex:1;min-width:0;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 12px;font-size:16px;font-family:var(--mono);color:var(--text);outline:none;-webkit-appearance:none;}
+.codon-input input:focus{border-color:var(--blue);}
+.codon-input button{padding:10px 18px;background:var(--blue);border:none;border-radius:var(--radius);color:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;}
+.codon-result{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;min-height:70px;font-size:13px;line-height:2.2;word-break:break-all;}
+.aa-chip{display:inline-flex;flex-direction:column;align-items:center;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:3px 8px;margin:3px;font-size:12px;font-family:var(--mono);}
+.aa-chip .codon-label{font-size:9px;color:var(--text3);}
+.aa-start{background:var(--green-dim);border-color:var(--green-border);color:var(--green);}
+.aa-stop{background:var(--red-dim);border-color:var(--red-border);color:var(--red);}
+
+/* ── Flip cards ── */
+.flip-hint{font-size:11px;color:var(--text3);margin-bottom:.4rem;text-align:right;}
+.flip-card{perspective:700px;cursor:pointer;margin-bottom:.6rem;-webkit-tap-highlight-color:transparent;}
+.flip-inner{position:relative;width:100%;min-height:80px;transition:transform .4s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{position:absolute;width:100%;min-height:80px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:.9rem 1rem;display:flex;align-items:center;line-height:1.5;}
+.flip-front{background:var(--bg3);border:1px solid var(--border2);font-size:13.5px;font-weight:500;}
+.flip-back{background:var(--blue-dim);border:1px solid var(--blue-border);font-size:13px;color:var(--text);transform:rotateY(180deg);line-height:1.6;}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.6rem;margin:.75rem 0;}
+
+/* ── Operon cards ── */
+.operon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;margin:.75rem 0;}
+.operon-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;border-left:3px solid;}
+.operon-card p{font-size:12.5px;margin-top:4px;}
+
+/* ── Mutation rows ── */
+.mut-row{display:flex;align-items:flex-start;gap:10px;padding:.75rem;background:var(--bg3);border-radius:var(--radius);margin-bottom:.5rem;border-left:3px solid;}
+.mut-type{font-weight:600;font-size:12px;min-width:80px;flex-shrink:0;padding-top:1px;}
+.mut-desc{font-size:12.5px;color:var(--text2);line-height:1.55;}
+
+/* ── Gel ── */
+.gel-wrap{background:#0d1117;border-radius:var(--radius);padding:1.25rem;display:flex;gap:1.5rem;align-items:flex-start;margin:.75rem 0;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.gel-lane{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;}
+.gel-lane-label{font-size:11px;color:#6b7592;margin-bottom:4px;text-align:center;}
+.gel-well{width:48px;height:14px;background:#222;border-radius:3px;margin-bottom:4px;border:1px solid #333;}
+.gel-band{border-radius:2px;width:44px;}
+.gel-spacer{width:44px;}
+.gel-legend{font-size:11px;color:#6b7592;margin-top:8px;text-align:center;line-height:1.4;}
+
+/* ── PCR stepper ── */
+.stepper{margin:.75rem 0;}
+.step-tabs{display:flex;gap:4px;margin-bottom:.75rem;flex-wrap:wrap;}
+.step-tab{padding:7px 14px;border-radius:999px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-size:12.5px;font-family:var(--font);transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.step-tab.active{background:var(--blue);border-color:transparent;color:#fff;font-weight:500;}
+.step-panel{display:none;}
+.step-panel.active{display:block;}
+
+/* ── Callouts ── */
+.callout{border-radius:var(--radius);padding:.85rem 1rem;margin:.5rem 0;font-size:13px;line-height:1.65;border:1px solid;}
+.callout.blue{background:var(--blue-dim);border-color:var(--blue-border);color:var(--text);}
+.callout.amber{background:var(--amber-dim);border-color:var(--amber-border);color:var(--text);}
+.callout.red{background:var(--red-dim);border-color:var(--red-border);color:var(--text);}
+.callout.green{background:var(--green-dim);border-color:var(--green-border);color:var(--text);}
+.callout.purple{background:var(--purple-dim);border-color:var(--purple-border);color:var(--text);}
+
+/* ── Base colors ── */
+.base-A{color:#4d8ef8;}.base-T{color:#f5a623;}.base-G{color:#3dd68c;}.base-C{color:#f05060;}
+
+/* ── Progress bar ── */
+.progress-bar{height:2px;background:linear-gradient(90deg,var(--blue),var(--purple));position:fixed;top:0;left:0;z-index:999;transition:width .3s;pointer-events:none;}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* ════════════════════════════════
+   MOBILE OVERRIDES  ≤ 768px
+════════════════════════════════ */
+@media(max-width:768px){
+  /* Layout */
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);box-shadow:4px 0 24px rgba(0,0,0,.5);}
+  .main{margin-left:0;padding:70px 1rem 80px;/* room for top header + bottom nav */}
+  .mob-header{display:flex;}
+  .bottom-nav{display:block;}
+
+  /* Typography */
+  .page-title{font-size:22px;}
+  h2{font-size:16px;margin:1.5rem 0 .75rem;padding-top:1.5rem;}
+  p,li{font-size:13px;}
+
+  /* Cards */
+  .card{padding:1rem;}
+
+  /* Compare — stack vertically */
+  .compare{grid-template-columns:1fr;}
+
+  /* Enzyme grid — 2 columns on phone */
+  .enzyme-grid{grid-template-columns:1fr 1fr;}
+
+  /* Flip cards — single column */
+  .flip-grid{grid-template-columns:1fr;}
+
+  /* Operon grid — single column */
+  .operon-grid{grid-template-columns:1fr;}
+
+  /* Tables — force scroll wrapper */
+  .card table,.section table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;}
+
+  /* Diagrams — allow horizontal scroll */
+  .diagram-wrap{padding:.75rem .5rem;}
+
+  /* Codon input stack */
+  .codon-input{flex-direction:column;}
+  .codon-input input,.codon-input button{width:100%;font-size:16px;}/* 16px prevents iOS zoom */
+
+  /* Step tabs — wrap and smaller */
+  .step-tab{font-size:12px;padding:6px 11px;}
+
+  /* Mutation rows — tighten */
+  .mut-type{min-width:70px;font-size:11px;}
+  .mut-desc{font-size:12px;}
+
+  /* Mnemonic */
+  .mnemonic{font-size:12.5px;}
+}
+
+/* ════ Very small phones ≤ 380px ════ */
+@media(max-width:380px){
+  .enzyme-grid{grid-template-columns:1fr;}
+  .step-tabs{gap:3px;}
+  .step-tab{font-size:11px;padding:5px 9px;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Mobile top header -->
+<header class="mob-header">
+  <button class="mob-menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
+  <span class="mob-title" id="mob-title">Central Dogma</span>
+</header>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <div class="bnav-item active" onclick="showSection('dogma',this)" data-label="Central Dogma"><span class="bnav-icon">🧬</span>Dogma</div>
+    <div class="bnav-item" onclick="showSection('dna',this)" data-label="DNA Structure"><span class="bnav-icon">🔬</span>DNA</div>
+    <div class="bnav-item" onclick="showSection('enzymes',this)" data-label="Enzymes"><span class="bnav-icon">⚡</span>Enzymes</div>
+    <div class="bnav-item" onclick="showSection('replication',this)" data-label="Replication"><span class="bnav-icon">🔁</span>Replicate</div>
+    <div class="bnav-item" onclick="showSection('transcription',this)" data-label="Transcription"><span class="bnav-icon">📝</span>Transcribe</div>
+    <div class="bnav-item" onclick="showSection('translation',this)" data-label="Translation"><span class="bnav-icon">🔤</span>Translate</div>
+    <div class="bnav-item" onclick="showSection('regulation',this)" data-label="Gene Regulation"><span class="bnav-icon">🎛️</span>Regulate</div>
+    <div class="bnav-item" onclick="showSection('mutations',this)" data-label="Mutations"><span class="bnav-icon">⚠️</span>Mutations</div>
+    <div class="bnav-item" onclick="showSection('biotech',this)" data-label="Biotech"><span class="bnav-icon">🧪</span>Biotech</div>
+    <div class="bnav-item" onclick="showSection('codon',this)" data-label="Codon Decoder"><span class="bnav-icon">🔣</span>Codons</div>
+    <div class="bnav-item" onclick="showSection('flashcards',this)" data-label="Flashcards"><span class="bnav-icon">🃏</span>Cards</div>
+  </div>
+</nav>
+
+<nav class="sidebar" id="sidebar">
+  <div class="logo">
+    <h1>AP Biology</h1>
+    <p>Unit 6 — Gene Expression</p>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">Core Concepts</div>
+    <a class="nav-item active" onclick="showSection('dogma')"><span class="nav-dot"></span>Central Dogma</a>
+    <a class="nav-item" onclick="showSection('dna')"><span class="nav-dot"></span>DNA Structure</a>
+    <a class="nav-item" onclick="showSection('enzymes')"><span class="nav-dot"></span>Enzymes</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">Processes</div>
+    <a class="nav-item" onclick="showSection('replication')"><span class="nav-dot"></span>DNA Replication</a>
+    <a class="nav-item" onclick="showSection('transcription')"><span class="nav-dot"></span>Transcription</a>
+    <a class="nav-item" onclick="showSection('translation')"><span class="nav-dot"></span>Translation</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">Regulation & Variation</div>
+    <a class="nav-item" onclick="showSection('regulation')"><span class="nav-dot"></span>Gene Regulation</a>
+    <a class="nav-item" onclick="showSection('mutations')"><span class="nav-dot"></span>Mutations</a>
+    <a class="nav-item" onclick="showSection('biotech')"><span class="nav-dot"></span>Biotechnology</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-label">Tools</div>
+    <a class="nav-item" onclick="showSection('codon')"><span class="nav-dot"></span>Codon Decoder</a>
+    <a class="nav-item" onclick="showSection('flashcards')"><span class="nav-dot"></span>Flashcards</a>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ===== CENTRAL DOGMA ===== -->
+<div id="dogma" class="section active">
+  <div class="page-title">Central Dogma of Biology</div>
+  <div class="page-sub">The fundamental flow of genetic information in all living cells. DNA → RNA → Protein.</div>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 800 220" style="max-height:220px;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- DNA box -->
+      <rect x="40" y="80" width="160" height="60" rx="10" fill="#4d8ef820" stroke="#4d8ef8" stroke-width="1.5"/>
+      <text x="120" y="106" text-anchor="middle" font-size="15" font-weight="600" fill="#4d8ef8">DNA</text>
+      <text x="120" y="124" text-anchor="middle" font-size="11" fill="#6b7592">Double-stranded</text>
+
+      <!-- mRNA box -->
+      <rect x="320" y="80" width="160" height="60" rx="10" fill="#9b6bff20" stroke="#9b6bff" stroke-width="1.5"/>
+      <text x="400" y="106" text-anchor="middle" font-size="15" font-weight="600" fill="#9b6bff">mRNA</text>
+      <text x="400" y="124" text-anchor="middle" font-size="11" fill="#6b7592">Single-stranded</text>
+
+      <!-- Protein box -->
+      <rect x="600" y="80" width="160" height="60" rx="10" fill="#2ec9a320" stroke="#2ec9a3" stroke-width="1.5"/>
+      <text x="680" y="106" text-anchor="middle" font-size="15" font-weight="600" fill="#2ec9a3">Protein</text>
+      <text x="680" y="124" text-anchor="middle" font-size="11" fill="#6b7592">Amino acid chain</text>
+
+      <!-- Main arrows -->
+      <line x1="202" y1="110" x2="318" y2="110" stroke="#4d8ef8" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="260" y="100" text-anchor="middle" font-size="11" fill="#4d8ef8" font-weight="500">Transcription</text>
+      <text x="260" y="130" text-anchor="middle" font-size="10" fill="#6b7592">RNA Pol</text>
+
+      <line x1="482" y1="110" x2="598" y2="110" stroke="#9b6bff" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="540" y="100" text-anchor="middle" font-size="11" fill="#9b6bff" font-weight="500">Translation</text>
+      <text x="540" y="130" text-anchor="middle" font-size="10" fill="#6b7592">Ribosome</text>
+
+      <!-- DNA replication loop top -->
+      <path d="M120 80 Q120 30 200 20 Q280 10 340 20 Q380 28 400 78" fill="none" stroke="#4d8ef870" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+      <text x="260" y="15" text-anchor="middle" font-size="10" fill="#4d8ef870">DNA Replication</text>
+
+      <!-- Reverse transcription loop bottom (retrovirus) -->
+      <path d="M400 142 Q400 185 340 195 Q260 205 200 195 Q160 188 120 142" fill="none" stroke="#f5a62380" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+      <text x="260" y="210" text-anchor="middle" font-size="10" fill="#f5a62380">Reverse Transcription (retroviruses)</text>
+    </svg>
+  </div>
+
+  <h2>Chargaff's Rules</h2>
+  <div class="card">
+    <h3>The Rules</h3>
+    <p>In any double-stranded DNA molecule, the amount of adenine equals thymine (<strong>A = T</strong>) and the amount of guanine equals cytosine (<strong>G = C</strong>). Purines always equal pyrimidines.</p>
+    <table>
+      <thead><tr><th>Base pair</th><th>Type</th><th>H-bonds</th><th>Rings</th></tr></thead>
+      <tbody>
+        <tr><td><span class="base-A">A</span> — <span class="base-T">T</span></td><td>Purine–Pyrimidine</td><td>2</td><td>Double–Single</td></tr>
+        <tr><td><span class="base-G">G</span> — <span class="base-C">C</span></td><td>Purine–Pyrimidine</td><td>3</td><td>Double–Single</td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic"><strong>🧠 "AT the GC": A pairs with T, G pairs with C</strong>AT uses 2 bonds (weaker), GC uses 3 bonds (stronger). Higher GC% = harder to denature = higher melting temperature. Memory: "<strong>Pure</strong> As <strong>Gold</strong>" — Purines = A &amp; G (two-ring structures)</div>
+  </div>
+
+  <div class="card">
+    <h3>Applying Chargaff's rules to identify virus genome type</h3>
+    <p>If the percentages of all 4 bases are given for a virus:</p>
+    <ul style="padding-left:1.2rem;font-size:13.5px;color:var(--text2);line-height:2;">
+      <li>If <strong>A = T</strong> and <strong>G = C</strong> → Double-stranded DNA (complementary pairing)</li>
+      <li>If <strong>A ≠ T</strong> or <strong>G ≠ C</strong> → Single-stranded (no complementary partner)</li>
+      <li>If T = 0% and U is present → RNA virus</li>
+    </ul>
+    <div class="callout blue">Example: Virus analysis shows A=30%, T=30%, G=20%, C=20% → A=T and G=C → double-stranded DNA virus</div>
+  </div>
+</div>
+
+<!-- ===== DNA STRUCTURE ===== -->
+<div id="dna" class="section">
+  <div class="page-title">DNA Structure</div>
+  <div class="page-sub">The molecule of heredity — a double helix of nucleotides held together by hydrogen bonds.</div>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 800 280">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- Left strand backbone (5'→3') -->
+      <path d="M160 30 C130 60 130 90 160 110 C190 130 190 160 160 180 C130 200 130 230 160 250" fill="none" stroke="#4d8ef8" stroke-width="3"/>
+      <!-- Right strand backbone (3'→5') -->
+      <path d="M310 30 C340 60 340 90 310 110 C280 130 280 160 310 180 C340 200 340 230 310 250" fill="none" stroke="#9b6bff" stroke-width="3"/>
+      <!-- Base pairs -->
+      <line x1="162" y1="68" x2="308" y2="68" stroke="#f5a62360" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="210" y="63" font-size="11" fill="#4d8ef8" font-weight="500">A</text>
+      <text x="260" y="63" font-size="11" fill="#f5a623" font-weight="500">T</text>
+      <text x="234" y="63" font-size="9" fill="#6b7592">— —</text>
+      <line x1="162" y1="108" x2="308" y2="108" stroke="#3dd68c60" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="210" y="103" font-size="11" fill="#3dd68c" font-weight="500">G</text>
+      <text x="260" y="103" font-size="11" fill="#f05060" font-weight="500">C</text>
+      <text x="232" y="103" font-size="9" fill="#6b7592">— — —</text>
+      <line x1="162" y1="148" x2="308" y2="148" stroke="#f5a62360" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="210" y="143" font-size="11" fill="#f5a623" font-weight="500">T</text>
+      <text x="260" y="143" font-size="11" fill="#4d8ef8" font-weight="500">A</text>
+      <text x="234" y="143" font-size="9" fill="#6b7592">— —</text>
+      <line x1="162" y1="188" x2="308" y2="188" stroke="#3dd68c60" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="210" y="183" font-size="11" fill="#f05060" font-weight="500">C</text>
+      <text x="260" y="183" font-size="11" fill="#3dd68c" font-weight="500">G</text>
+      <text x="232" y="183" font-size="9" fill="#6b7592">— — —</text>
+      <line x1="162" y1="228" x2="308" y2="228" stroke="#f5a62360" stroke-width="2" stroke-dasharray="4 2"/>
+      <text x="210" y="223" font-size="11" fill="#4d8ef8" font-weight="500">A</text>
+      <text x="260" y="223" font-size="11" fill="#f5a623" font-weight="500">T</text>
+      <text x="234" y="223" font-size="9" fill="#6b7592">— —</text>
+      <!-- Strand direction labels -->
+      <text x="155" y="18" font-size="11" fill="#4d8ef8" font-weight="600">5'</text>
+      <text x="155" y="265" font-size="11" fill="#4d8ef8" font-weight="600">3'</text>
+      <text x="305" y="18" font-size="11" fill="#9b6bff" font-weight="600">3'</text>
+      <text x="305" y="265" font-size="11" fill="#9b6bff" font-weight="600">5'</text>
+      <!-- Labels right side -->
+      <text x="380" y="70" font-size="12" fill="#6b7592">Phosphodiester</text>
+      <text x="380" y="84" font-size="12" fill="#6b7592">backbone (covalent)</text>
+      <line x1="375" y1="76" x2="315" y2="68" stroke="#6b7592" stroke-width="0.5" stroke-dasharray="3 2" marker-end="url(#arr2)"/>
+      <text x="380" y="148" font-size="12" fill="#6b7592">H-bonds between</text>
+      <text x="380" y="162" font-size="12" fill="#6b7592">base pairs</text>
+      <line x1="375" y1="154" x2="315" y2="148" stroke="#6b7592" stroke-width="0.5" stroke-dasharray="3 2" marker-end="url(#arr2)"/>
+      <text x="380" y="228" font-size="12" fill="#f5a623">A—T: 2 bonds</text>
+      <text x="380" y="198" font-size="12" fill="#3dd68c">G—C: 3 bonds</text>
+      <!-- Antiparallel label -->
+      <text x="40" y="140" font-size="11" fill="#4d8ef8" font-weight="500" text-anchor="middle" transform="rotate(-90,40,140)">5'→3'</text>
+      <text x="68" y="140" font-size="11" fill="#9b6bff" font-weight="500" text-anchor="middle" transform="rotate(90,68,140)">5'→3'</text>
+    </svg>
+  </div>
+
+  <h2>Prokaryotic vs. Eukaryotic DNA</h2>
+  <div class="compare">
+    <div class="compare-box blue">
+      <div class="compare-title" style="color:var(--blue)">🔵 Eukaryotic DNA</div>
+      <ul>
+        <li>Linear chromosomes</li>
+        <li>Wrapped around <strong>histones</strong> (nucleosomes)</li>
+        <li>Enclosed in a membrane-bound nucleus</li>
+        <li>Contains <strong>introns</strong> (non-coding) and exons</li>
+        <li>Large genome, multiple chromosomes</li>
+        <li>Multiple origins of replication</li>
+        <li>Telomeres cap chromosome ends</li>
+      </ul>
+    </div>
+    <div class="compare-box green">
+      <div class="compare-title" style="color:var(--teal)">🟢 Prokaryotic DNA</div>
+      <ul>
+        <li>Single circular chromosome</li>
+        <li>No histones — nucleoid region</li>
+        <li>No nucleus (cytoplasm)</li>
+        <li>No introns — all coding sequences</li>
+        <li>Small genome, 1 chromosome</li>
+        <li>Single origin of replication</li>
+        <li>+ Plasmids (extra circular DNA)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Plasmids — antibiotic resistance vehicles</h3>
+    <p>Plasmids are small, circular, extra-chromosomal DNA molecules found in prokaryotes. They replicate independently of the main chromosome and can carry <strong>antibiotic resistance genes</strong>. They can be transferred between bacteria via conjugation, spreading resistance rapidly through populations.</p>
+    <p><strong>Why this matters for genetic engineering:</strong> Scientists use plasmids as vectors to insert foreign genes into bacteria. The bacteria then produce the desired protein (e.g., insulin, growth hormone).</p>
+    <div class="mnemonic"><strong>🧠 Plasmid = "Plan B DNA" or "Bacterial USB drive"</strong>Tiny circular backup DNA that bacteria share. Loaded with resistance genes. We hijack them for biotech.</div>
+  </div>
+</div>
+
+<!-- ===== ENZYMES ===== -->
+<div id="enzymes" class="section">
+  <div class="page-title">Key Enzymes</div>
+  <div class="page-sub">Know each enzyme's role, where it acts, and its direction of action. These show up on FRQs and diagrams.</div>
+
+  <div class="enzyme-grid">
+    <div class="enzyme-card" style="border-top-color:var(--amber)">
+      <div class="name" style="color:var(--amber)">Helicase</div>
+      <span class="badge b-amber">Replication</span>
+      <div class="role" style="margin-top:6px">Unwinds the double helix by breaking the hydrogen bonds between complementary bases. Creates the replication fork.</div>
+      <div class="hook">🧠 "Helicase = helicopter" — spins to open the strand</div>
+    </div>
+    <div class="enzyme-card" style="border-top-color:var(--red)">
+      <div class="name" style="color:var(--red)">Topoisomerase</div>
+      <span class="badge b-red">Replication</span>
+      <div class="role" style="margin-top:6px">Relieves torsional stress and supercoiling ahead of the replication fork by cutting, rotating, and rejoining DNA strands.</div>
+      <div class="hook">🧠 "Topo = tension cop" — relieves stress ahead of the fork</div>
+    </div>
+    <div class="enzyme-card" style="border-top-color:var(--blue)">
+      <div class="name" style="color:var(--blue)">DNA Polymerase</div>
+      <span class="badge b-blue">Replication</span>
+      <div class="role" style="margin-top:6px">Synthesizes new DNA by adding nucleotides 5'→3'. Requires a primer to start. Also has proofreading (3'→5' exonuclease) activity.</div>
+      <div class="hook">🧠 "Pol = one-way assembly line" — always 5'→3' only</div>
+    </div>
+    <div class="enzyme-card" style="border-top-color:var(--teal)">
+      <div class="name" style="color:var(--teal)">Ligase</div>
+      <span class="badge b-teal">Replication</span>
+      <div class="role" style="margin-top:6px">Seals nicks by joining Okazaki fragments on the lagging strand via phosphodiester bonds. The "glue" of DNA replication.</div>
+      <div class="hook">🧠 "Ligase = ligament" — connects fragments together</div>
+    </div>
+    <div class="enzyme-card" style="border-top-color:var(--purple)">
+      <div class="name" style="color:var(--purple)">RNA Polymerase</div>
+      <span class="badge b-purple">Transcription</span>
+      <div class="role" style="margin-top:6px">Reads the template strand 3'→5' and synthesizes mRNA 5'→3'. Does NOT need a primer. Recognizes the promoter region to start.</div>
+      <div class="hook">🧠 "RNA Pol = the writer" — writes mRNA message from DNA</div>
+    </div>
+    <div class="enzyme-card" style="border-top-color:var(--red)">
+      <div class="name" style="color:var(--red)">Reverse Transcriptase</div>
+      <span class="badge b-red">Retroviruses</span>
+      <div class="role" style="margin-top:6px">Makes DNA FROM an RNA template — the reverse of normal flow. Found in retroviruses (e.g., HIV). Used in research for making cDNA.</div>
+      <div class="hook">🧠 HIV uses this to write viral DNA into YOUR genome — that's why HIV is incurable</div>
+    </div>
+  </div>
+
+  <h2>Primase (bonus enzyme)</h2>
+  <div class="card">
+    <p><strong>Primase</strong> synthesizes short RNA primers that provide the 3'-OH group DNA polymerase needs to start. DNA polymerase cannot start a new strand from scratch — it can only extend. Primers are later removed and replaced with DNA.</p>
+  </div>
+
+  <h2>Direction summary</h2>
+  <table>
+    <thead><tr><th>Enzyme</th><th>Reads template</th><th>Synthesizes new strand</th><th>Process</th></tr></thead>
+    <tbody>
+      <tr><td>DNA Polymerase</td><td>3' → 5'</td><td>5' → 3'</td><td>Replication</td></tr>
+      <tr><td>RNA Polymerase</td><td>3' → 5' (template strand)</td><td>5' → 3' (mRNA)</td><td>Transcription</td></tr>
+      <tr><td>Reverse Transcriptase</td><td>3' → 5' (RNA template)</td><td>5' → 3' (DNA)</td><td>Reverse transcription</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== REPLICATION ===== -->
+<div id="replication" class="section">
+  <div class="page-title">DNA Replication</div>
+  <div class="page-sub">Semiconservative replication — each new double helix contains one old strand and one new strand.</div>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 800 300">
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- Fork indicator -->
+      <text x="640" y="150" text-anchor="middle" font-size="11" fill="#6b7592">Replication</text>
+      <text x="640" y="163" text-anchor="middle" font-size="11" fill="#6b7592">fork →</text>
+      <line x1="620" y1="168" x2="660" y2="168" stroke="#6b7592" stroke-width="1" marker-end="url(#arr3)"/>
+
+      <!-- Original top strand (3'→5') template for leading -->
+      <line x1="60" y1="100" x2="620" y2="100" stroke="#4d8ef8" stroke-width="2.5"/>
+      <text x="50" y="104" text-anchor="end" font-size="11" fill="#4d8ef8" font-weight="500">3'</text>
+      <text x="630" y="104" font-size="11" fill="#4d8ef8" font-weight="500">5'</text>
+
+      <!-- Original bottom strand (5'→3') template for lagging -->
+      <line x1="60" y1="130" x2="620" y2="130" stroke="#9b6bff" stroke-width="2.5"/>
+      <text x="50" y="134" text-anchor="end" font-size="11" fill="#9b6bff" font-weight="500">5'</text>
+      <text x="630" y="134" font-size="11" fill="#9b6bff" font-weight="500">3'</text>
+
+      <!-- Helicase indicator -->
+      <circle cx="620" cy="115" r="12" fill="var(--amber-dim)" stroke="var(--amber)" stroke-width="1.5"/>
+      <text x="620" y="119" text-anchor="middle" font-size="9" fill="var(--amber)" font-weight="600">Hel</text>
+
+      <!-- Leading strand (synthesized 5'→3', toward fork) -->
+      <line x1="100" y1="85" x2="610" y2="85" stroke="#3dd68c" stroke-width="2" stroke-dasharray="none"/>
+      <text x="50" y="89" text-anchor="end" font-size="11" fill="#3dd68c" font-weight="500">5'</text>
+      <text x="620" y="89" font-size="10" fill="#3dd68c">→ 3'</text>
+      <text x="355" y="74" text-anchor="middle" font-size="11" fill="#3dd68c" font-weight="600">LEADING STRAND — continuous</text>
+
+      <!-- Lagging strand — Okazaki fragments -->
+      <line x1="480" y1="148" x2="540" y2="148" stroke="#f5a623" stroke-width="2"/>
+      <line x1="340" y1="148" x2="410" y2="148" stroke="#f5a623" stroke-width="2"/>
+      <line x1="180" y1="148" x2="270" y2="148" stroke="#f5a623" stroke-width="2"/>
+      <text x="100" y="148" font-size="10" fill="#f5a623">←←← Okazaki fragments (5'→3' each, away from fork)</text>
+
+      <!-- Ligase label -->
+      <text x="430" y="162" font-size="10" fill="#2ec9a3">Ligase joins gaps ↑</text>
+
+      <!-- Labels below -->
+      <rect x="60" y="190" width="220" height="50" rx="8" fill="var(--green-dim)" stroke="var(--green-border)"/>
+      <text x="170" y="210" text-anchor="middle" font-size="12" fill="var(--green)" font-weight="600">Leading strand</text>
+      <text x="170" y="228" text-anchor="middle" font-size="11" fill="var(--text2)">Continuous, toward fork</text>
+
+      <rect x="300" y="190" width="250" height="50" rx="8" fill="var(--amber-dim)" stroke="var(--amber-border)"/>
+      <text x="425" y="210" text-anchor="middle" font-size="12" fill="var(--amber)" font-weight="600">Lagging strand</text>
+      <text x="425" y="228" text-anchor="middle" font-size="11" fill="var(--text2)">Okazaki fragments → ligase joins</text>
+
+      <rect x="570" y="190" width="180" height="50" rx="8" fill="var(--red-dim)" stroke="var(--red-border)"/>
+      <text x="660" y="210" text-anchor="middle" font-size="12" fill="var(--red)" font-weight="600">Both strands</text>
+      <text x="660" y="228" text-anchor="middle" font-size="11" fill="var(--text2)">Synthesized 5' → 3'</text>
+    </svg>
+  </div>
+
+  <div class="mnemonic"><strong>🧠 "Leading = speeding, Lagging = fragmenting"</strong>Leading strand chases the fork → made all at once. Lagging strand runs away from fork → must be made in Okazaki fragments then joined by ligase.</div>
+
+  <h2>Why can't DNA polymerase start from scratch?</h2>
+  <div class="card">
+    <p>DNA polymerase can only <strong>extend</strong> an existing strand — it needs a free 3'-OH group to add to. <strong>Primase</strong> solves this by laying down a short RNA primer (~10 nucleotides), giving DNA polymerase a starting point. The primer is later removed and replaced with DNA.</p>
+  </div>
+
+  <h2>Prokaryotic vs. Eukaryotic Replication</h2>
+  <div class="compare">
+    <div class="compare-box blue">
+      <div class="compare-title" style="color:var(--blue)">Eukaryotic</div>
+      <ul>
+        <li>Thousands of origins of replication</li>
+        <li>Multiple replicons (speed!)</li>
+        <li>Occurs in nucleus, during S phase</li>
+        <li>Telomerase re-extends telomeres</li>
+        <li>Histones must be replicated too</li>
+      </ul>
+    </div>
+    <div class="compare-box green">
+      <div class="compare-title" style="color:var(--teal)">Prokaryotic</div>
+      <ul>
+        <li>Single origin of replication (oriC)</li>
+        <li>Bidirectional replication</li>
+        <li>Occurs in cytoplasm</li>
+        <li>Much faster (simpler machinery)</li>
+        <li>No telomere problem (circular)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRANSCRIPTION ===== -->
+<div id="transcription" class="section">
+  <div class="page-title">Transcription</div>
+  <div class="page-sub">Making mRNA from a DNA template using RNA Polymerase.</div>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 800 200">
+      <defs>
+        <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- Coding strand -->
+      <line x1="40" y1="80" x2="760" y2="80" stroke="#4d8ef8" stroke-width="2"/>
+      <text x="30" y="84" text-anchor="end" font-size="10" fill="#4d8ef8">5'</text>
+      <text x="770" y="84" font-size="10" fill="#4d8ef8">3'</text>
+      <text x="400" y="68" text-anchor="middle" font-size="11" fill="#4d8ef8" font-weight="500">Coding strand (sense / nontemplate / (+) strand) — same seq as mRNA (T→U)</text>
+
+      <!-- Template strand -->
+      <line x1="40" y1="110" x2="760" y2="110" stroke="#9b6bff" stroke-width="2"/>
+      <text x="30" y="114" text-anchor="end" font-size="10" fill="#9b6bff">3'</text>
+      <text x="770" y="114" font-size="10" fill="#9b6bff">5'</text>
+      <text x="400" y="145" text-anchor="middle" font-size="11" fill="#9b6bff" font-weight="500">Template strand (antisense / noncoding / (−) strand) — READ by RNA Pol</text>
+
+      <!-- mRNA -->
+      <line x1="160" y1="170" x2="660" y2="170" stroke="#2ec9a3" stroke-width="2.5"/>
+      <text x="150" y="174" text-anchor="end" font-size="10" fill="#2ec9a3">5'</text>
+      <text x="670" y="174" font-size="10" fill="#2ec9a3">3'</text>
+      <text x="400" y="190" text-anchor="middle" font-size="11" fill="#2ec9a3" font-weight="500">mRNA — synthesized 5'→3', uses U instead of T</text>
+
+      <!-- RNA Pol -->
+      <rect x="380" y="92" width="60" height="30" rx="6" fill="var(--purple-dim)" stroke="var(--purple)" stroke-width="1.5"/>
+      <text x="410" y="111" text-anchor="middle" font-size="10" fill="var(--purple)" font-weight="600">RNA Pol</text>
+
+      <!-- Arrow showing direction -->
+      <line x1="450" y1="155" x2="530" y2="155" stroke="#2ec9a3" stroke-width="1.5" marker-end="url(#arr4)"/>
+    </svg>
+  </div>
+
+  <h2>Strand name synonyms — know ALL of these</h2>
+  <div class="compare">
+    <div class="compare-box blue">
+      <div class="compare-title" style="color:var(--blue)">Template / Noncoding strand</div>
+      <ul>
+        <li>Template strand</li>
+        <li>Noncoding strand</li>
+        <li>Antisense strand</li>
+        <li>(−) strand</li>
+        <li><strong>Actually read by RNA Polymerase</strong></li>
+        <li>Runs 3' → 5' relative to mRNA synthesis</li>
+      </ul>
+    </div>
+    <div class="compare-box green">
+      <div class="compare-title" style="color:var(--teal)">Coding / Sense strand</div>
+      <ul>
+        <li>Coding strand</li>
+        <li>Sense strand</li>
+        <li>Nontemplate strand</li>
+        <li>(+) strand</li>
+        <li><strong>Contains the gene sequence (same as mRNA but T not U)</strong></li>
+        <li>Runs 5' → 3'</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mnemonic"><strong>🧠 "Coding strand = mRNA's identical twin (with T)"</strong>The coding strand has the SAME sequence as the mRNA (just swap U→T). The template strand is the COMPLEMENT of the coding strand. RNA Pol reads template 3'→5', producing mRNA 5'→3'.</div>
+
+  <h2>Eukaryotic RNA Processing (Post-Transcriptional Modifications)</h2>
+  <div class="card">
+    <p>Pre-mRNA made in the nucleus must be processed before leaving. These modifications only occur in eukaryotes.</p>
+    <table>
+      <thead><tr><th>Modification</th><th>What it does</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>5' Methylguanosine cap</td><td>Added to 5' end immediately</td><td>Protects from degradation; ribosome recognition</td></tr>
+        <tr><td>Poly-A tail</td><td>~200 adenine nucleotides added to 3' end</td><td>Stability, export from nucleus</td></tr>
+        <tr><td>Splicing (introns out)</td><td>Spliceosomes remove introns, join exons</td><td>Only coding exons remain in mature mRNA</td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic"><strong>🧠 "Cap, Tail, Splice" — or: "EXons are EXpressed, INtrons are IN the trash"</strong></div>
+  </div>
+
+  <h2>Prokaryotic vs. Eukaryotic Transcription</h2>
+  <div class="compare">
+    <div class="compare-box blue">
+      <div class="compare-title" style="color:var(--blue)">Eukaryotic</div>
+      <ul>
+        <li>Occurs in nucleus</li>
+        <li>Pre-mRNA is processed (cap, tail, splicing)</li>
+        <li>Transcription and translation are SEPARATE</li>
+        <li>mRNA must travel to cytoplasm</li>
+        <li>Multiple RNA polymerases (I, II, III)</li>
+      </ul>
+    </div>
+    <div class="compare-box green">
+      <div class="compare-title" style="color:var(--teal)">Prokaryotic</div>
+      <ul>
+        <li>Occurs in cytoplasm (no nucleus)</li>
+        <li>No RNA processing (no introns)</li>
+        <li>Transcription and translation are COUPLED (simultaneous)</li>
+        <li>mRNA used immediately by ribosomes</li>
+        <li>Single RNA polymerase type</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRANSLATION ===== -->
+<div id="translation" class="section">
+  <div class="page-title">Translation</div>
+  <div class="page-sub">Converting the mRNA message into a protein at the ribosome.</div>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 800 220">
+      <defs>
+        <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- mRNA strand -->
+      <line x1="40" y1="110" x2="760" y2="110" stroke="#2ec9a3" stroke-width="3"/>
+      <text x="30" y="114" text-anchor="end" font-size="10" fill="#2ec9a3" font-weight="600">5'</text>
+      <text x="770" y="114" font-size="10" fill="#2ec9a3" font-weight="600">3'</text>
+
+      <!-- Codons labeled -->
+      <text x="115" y="130" text-anchor="middle" font-size="9" fill="#3dd68c">AUG</text>
+      <text x="175" y="130" text-anchor="middle" font-size="9" fill="#9aa3b8">GCC</text>
+      <text x="235" y="130" text-anchor="middle" font-size="9" fill="#9aa3b8">UUG</text>
+      <text x="295" y="130" text-anchor="middle" font-size="9" fill="#9aa3b8">AAA</text>
+      <text x="355" y="130" text-anchor="middle" font-size="9" fill="#9aa3b8">CGU</text>
+      <text x="415" y="130" text-anchor="middle" font-size="9" fill="#f05060">UAA</text>
+
+      <!-- Ribosome -->
+      <ellipse cx="235" cy="100" rx="70" ry="28" fill="var(--amber-dim)" stroke="var(--amber)" stroke-width="1.5"/>
+      <text x="235" y="97" text-anchor="middle" font-size="10" fill="var(--amber)" font-weight="600">Ribosome</text>
+      <text x="235" y="110" text-anchor="middle" font-size="9" fill="var(--amber)">E  P  A</text>
+
+      <!-- Growing polypeptide -->
+      <text x="120" y="75" font-size="11" fill="var(--teal)">Met — Ala — Leu</text>
+      <text x="120" y="60" font-size="10" fill="#6b7592">Growing polypeptide chain →</text>
+      <line x1="175" y1="72" x2="175" y2="88" stroke="var(--teal)" stroke-width="1" stroke-dasharray="2 2" marker-end="url(#arr5)"/>
+
+      <!-- tRNA -->
+      <path d="M235 72 L215 50 L235 40 L255 50 Z" fill="var(--purple-dim)" stroke="var(--purple)" stroke-width="1"/>
+      <text x="235" y="54" text-anchor="middle" font-size="9" fill="var(--purple)">tRNA</text>
+      <text x="235" y="44" text-anchor="middle" font-size="8" fill="#6b7592">anticodon</text>
+
+      <!-- Start / Stop labels -->
+      <rect x="90" y="140" width="50" height="20" rx="4" fill="var(--green-dim)" stroke="var(--green-border)"/>
+      <text x="115" y="153" text-anchor="middle" font-size="10" fill="var(--green)" font-weight="600">START</text>
+      <rect x="390" y="140" width="50" height="20" rx="4" fill="var(--red-dim)" stroke="var(--red-border)"/>
+      <text x="415" y="153" text-anchor="middle" font-size="10" fill="var(--red)" font-weight="600">STOP</text>
+
+      <!-- Labels -->
+      <text x="400" y="190" text-anchor="middle" font-size="12" fill="var(--text2)">mRNA is read 5' → 3' in codons (3 bases each) by ribosomes</text>
+    </svg>
+  </div>
+
+  <h2>Start & stop codons</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Codon</th><th>Type</th><th>Amino acid?</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code style="color:var(--green)">AUG</code></td><td>Start</td><td>Yes — Methionine (Met)</td><td>Every protein begins with Met</td></tr>
+        <tr><td><code style="color:var(--red)">UAA</code></td><td>Stop</td><td>No — releases polypeptide</td><td>"ochre"</td></tr>
+        <tr><td><code style="color:var(--red)">UAG</code></td><td>Stop</td><td>No — releases polypeptide</td><td>"amber"</td></tr>
+        <tr><td><code style="color:var(--red)">UGA</code></td><td>Stop</td><td>No — releases polypeptide</td><td>"opal"</td></tr>
+      </tbody>
+    </table>
+    <div class="mnemonic"><strong>🧠 Stop codons: "UAA, UAG, UGA = U Are Away, U Are Gone, U Go Away"</strong>All start with U. NONE produce an amino acid — they signal release factor proteins to release the polypeptide.</div>
+  </div>
+
+  <h2>Calculating amino acids from pre-mRNA</h2>
+  <div class="card">
+    <p><strong>Formula:</strong></p>
+    <ol style="padding-left:1.2rem;color:var(--text2);font-size:13.5px;line-height:2.2;">
+      <li>Find coding region length (subtract 5'UTR and 3'UTR from total)</li>
+      <li>Subtract introns from coding region → mature mRNA coding length</li>
+      <li>Divide by 3 → total codons</li>
+      <li>Subtract 1 (stop codon doesn't code for AA)</li>
+      <li>= number of amino acids</li>
+    </ol>
+    <div class="callout amber">Example: pre-mRNA = 1800 bases. 5'UTR = 100, 3'UTR = 200, introns = 600. Coding = 1800−100−200 = 1500. Minus introns = 1500−600 = 900 coding bases. 900÷3 = 300 codons − 1 stop = <strong>299 amino acids</strong></div>
+  </div>
+</div>
+
+<!-- ===== GENE REGULATION ===== -->
+<div id="regulation" class="section">
+  <div class="page-title">Gene Regulation</div>
+  <div class="page-sub">Not all genes are expressed in all cells at all times. Regulation determines the phenotype.</div>
+
+  <h2>Operons — Prokaryotic Gene Control</h2>
+  <div class="operon-grid">
+    <div class="operon-card" style="border-left-color:var(--amber)">
+      <h3 style="color:var(--amber)">Trp operon — Repressible</h3>
+      <p>Genes for tryptophan synthesis. Normally <strong>ON</strong> (bacteria need to make Trp). When Trp is plentiful, it acts as a corepressor — binds the repressor protein → repressor changes shape → binds operator → blocks transcription → genes turn <strong>OFF</strong>.</p>
+      <div class="mnemonic" style="margin-top:8px"><strong>🧠 "Trp = too much? Turn off"</strong>Product accumulation shuts off its own production pathway.</div>
+    </div>
+    <div class="operon-card" style="border-left-color:var(--blue)">
+      <h3 style="color:var(--blue)">Lac operon — Inducible</h3>
+      <p>Genes for lactose digestion. Normally <strong>OFF</strong> (no point making enzymes when no lactose). When lactose is present, allolactose (inducer) binds the repressor → repressor falls off operator → genes turn <strong>ON</strong> → bacteria produce β-galactosidase to digest lactose.</p>
+      <div class="mnemonic" style="margin-top:8px"><strong>🧠 "Lac = lactose unlocks it"</strong></div>
+    </div>
+    <div class="operon-card" style="border-left-color:var(--teal)">
+      <h3 style="color:var(--teal)">CAP — Positive Control</h3>
+      <p>When glucose is <strong>LOW</strong>, cAMP levels are HIGH → cAMP binds CAP (catabolite activator protein) → CAP binds promoter → <strong>increases</strong> transcription of lac operon. Bacteria prefer glucose; CAP is the "last resort" signal to use other sugars.</p>
+      <div class="mnemonic" style="margin-top:8px"><strong>🧠 "No glucose → high cAMP → CAP ON → lac genes ON"</strong></div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 800 160">
+      <!-- Operon structure diagram -->
+      <rect x="40" y="60" width="80" height="40" rx="6" fill="var(--teal-dim)" stroke="var(--teal-border)"/>
+      <text x="80" y="82" text-anchor="middle" font-size="11" fill="var(--teal)" font-weight="600">Promoter</text>
+      <text x="80" y="95" text-anchor="middle" font-size="9" fill="#6b7592">RNA Pol binds</text>
+
+      <rect x="140" y="60" width="70" height="40" rx="6" fill="var(--red-dim)" stroke="var(--red-border)"/>
+      <text x="175" y="82" text-anchor="middle" font-size="11" fill="var(--red)" font-weight="600">Operator</text>
+      <text x="175" y="95" text-anchor="middle" font-size="9" fill="#6b7592">Repressor binds</text>
+
+      <rect x="230" y="60" width="70" height="40" rx="6" fill="var(--blue-dim)" stroke="var(--blue-border)"/>
+      <text x="265" y="82" text-anchor="middle" font-size="11" fill="var(--blue)" font-weight="600">Gene 1</text>
+      <text x="265" y="95" text-anchor="middle" font-size="9" fill="#6b7592">e.g. lacZ</text>
+
+      <rect x="320" y="60" width="70" height="40" rx="6" fill="var(--blue-dim)" stroke="var(--blue-border)"/>
+      <text x="355" y="82" text-anchor="middle" font-size="11" fill="var(--blue)" font-weight="600">Gene 2</text>
+      <text x="355" y="95" text-anchor="middle" font-size="9" fill="#6b7592">e.g. lacY</text>
+
+      <rect x="410" y="60" width="70" height="40" rx="6" fill="var(--blue-dim)" stroke="var(--blue-border)"/>
+      <text x="445" y="82" text-anchor="middle" font-size="11" fill="var(--blue)" font-weight="600">Gene 3</text>
+      <text x="445" y="95" text-anchor="middle" font-size="9" fill="#6b7592">e.g. lacA</text>
+
+      <!-- Repressor protein hanging off operator -->
+      <ellipse cx="175" cy="45" rx="22" ry="14" fill="var(--red-dim)" stroke="var(--red)" stroke-width="1.5"/>
+      <text x="175" y="49" text-anchor="middle" font-size="9" fill="var(--red)" font-weight="600">Repressor</text>
+      <line x1="175" y1="59" x2="175" y2="59" stroke="var(--red)" stroke-width="1"/>
+
+      <text x="600" y="80" font-size="12" fill="var(--text2)">← Repressor bound = OFF</text>
+      <text x="600" y="96" font-size="12" fill="var(--text2)">Repressor removed = ON</text>
+      <text x="400" y="145" text-anchor="middle" font-size="11" fill="var(--text3)">Lac operon structure — all 3 genes transcribed together as a polycistronic mRNA</text>
+    </svg>
+  </div>
+
+  <h2>Epigenetics & Methylation</h2>
+  <div class="card">
+    <h3>What is epigenetics?</h3>
+    <p><strong>Epigenetics</strong> = heritable changes in gene expression that do NOT involve changes to the DNA sequence itself. The DNA sequence stays the same, but gene activity changes based on chemical marks on DNA or histones.</p>
+    <h3 style="margin-top:1rem">DNA methylation</h3>
+    <p>Adding a methyl group (–CH₃) to cytosine bases (especially CpG sites). Methylated regions are typically <strong>silenced</strong> — the chromatin condenses (heterochromatin), making genes inaccessible to RNA polymerase.</p>
+    <div class="mnemonic"><strong>🧠 "Methylation = muzzling a gene"</strong>More methyl groups = more silencing. Demethylation = gene reactivation. Used in cell differentiation — liver cells silence neuron genes.</div>
+  </div>
+
+  <h2>Transcription factors & cell specialization</h2>
+  <div class="card">
+    <p><strong>Transcription factors</strong> are proteins that bind to specific regulatory sequences (enhancers, silencers, promoters) and either activate or repress RNA polymerase binding. Different cell types express different sets of transcription factors → only certain genes get expressed → cell differentiation.</p>
+    <div class="callout blue">Key concept: ALL cells in your body have the SAME genome. What makes a liver cell different from a neuron is which genes are expressed — controlled by transcription factors and epigenetic marks.</div>
+  </div>
+</div>
+
+<!-- ===== MUTATIONS ===== -->
+<div id="mutations" class="section">
+  <div class="page-title">Mutations & Genetic Variation</div>
+  <div class="page-sub">Mutations are the ultimate source of ALL genetic variation. They can be neutral, beneficial, or harmful.</div>
+
+  <h2>Point mutations</h2>
+  <div class="mut-row" style="border-left-color:var(--teal)">
+    <div class="mut-type" style="color:var(--teal)">Silent</div>
+    <div class="mut-desc">Base substitution but codes for the SAME amino acid (due to degeneracy of the genetic code — multiple codons can code for one AA). No change in protein. Almost always <strong>neutral</strong>.</div>
+  </div>
+  <div class="mut-row" style="border-left-color:var(--amber)">
+    <div class="mut-type" style="color:var(--amber)">Missense</div>
+    <div class="mut-desc">Base substitution → DIFFERENT amino acid. If the new AA has different properties (e.g., charged vs. nonpolar), the protein may fold differently. Could be neutral, slightly harmful, or rarely beneficial. Example: sickle cell anemia (Glu→Val in hemoglobin).</div>
+  </div>
+  <div class="mut-row" style="border-left-color:var(--red)">
+    <div class="mut-type" style="color:var(--red)">Nonsense</div>
+    <div class="mut-desc">Base substitution → premature STOP codon. Protein is truncated (cut short). Usually <strong>harmful</strong> because the truncated protein typically can't function. The earlier the stop, the more devastating.</div>
+  </div>
+  <div class="mut-row" style="border-left-color:#8b0000">
+    <div class="mut-type" style="color:#f05060">Frameshift</div>
+    <div class="mut-desc">Insertion or deletion of bases NOT in multiples of 3 → shifts the entire reading frame. ALL downstream codons change. Almost always <strong>catastrophic</strong> because the entire protein sequence after the mutation is wrong.</div>
+  </div>
+
+  <div class="callout red" style="margin:1rem 0"><strong>Why are frameshift mutations so bad?</strong> Because they shift every single codon after the mutation point. A missense changes 1 amino acid. A frameshift changes potentially HUNDREDS. It's like dropping a letter from a sentence — every "word" after changes.</div>
+
+  <div class="mnemonic"><strong>🧠 Severity scale: Silent &lt; Missense &lt; Nonsense &lt; Frameshift</strong>"Same → Changed → Stopped → Destroyed"</div>
+
+  <h2>UV light & DNA damage</h2>
+  <div class="card">
+    <p>UV radiation causes adjacent thymine bases to form covalent bonds with each other → <strong>thymine dimers</strong>. This distorts the DNA helix, blocking replication and transcription. If the nucleotide excision repair system fails to fix the dimer before replication, a mutation is introduced — which can lead to skin cancer.</p>
+  </div>
+
+  <h2>Horizontal gene transfer — variation in asexual organisms</h2>
+  <p>Bacteria reproduce asexually (no sex = no genetic recombination from parents). They gain variation through mutations AND horizontal gene transfer (HGT):</p>
+  <div class="mut-row" style="border-left-color:var(--blue)">
+    <div class="mut-type" style="color:var(--blue)">Transformation</div>
+    <div class="mut-desc">Bacterium takes up free DNA from the environment (released by dead cells). The new DNA integrates into the genome. <strong>This is used in genetic engineering</strong> — we transform bacteria with plasmids carrying desired genes.</div>
+  </div>
+  <div class="mut-row" style="border-left-color:var(--purple)">
+    <div class="mut-type" style="color:var(--purple)">Transduction</div>
+    <div class="mut-desc">A bacteriophage (virus) accidentally packages bacterial DNA instead of viral DNA and injects it into a new host. The new host gains the donor's genes.</div>
+  </div>
+  <div class="mut-row" style="border-left-color:var(--teal)">
+    <div class="mut-type" style="color:var(--teal)">Conjugation</div>
+    <div class="mut-desc">Direct physical contact between bacteria via a sex pilus. The donor transfers a plasmid (often containing antibiotic resistance genes) to the recipient. This is how antibiotic resistance spreads in hospitals.</div>
+  </div>
+  <div class="mnemonic"><strong>🧠 "TTC: Take (transformation), Transfer-by-virus (transduction), Touch (conjugation)"</strong>Only transformation is used in genetic engineering — we can force bacteria to "take up" our engineered plasmids.</div>
+</div>
+
+<!-- ===== BIOTECH ===== -->
+<div id="biotech" class="section">
+  <div class="page-title">Biotechnology</div>
+  <div class="page-sub">PCR, gel electrophoresis, DNA sequencing — the molecular biology toolkit.</div>
+
+  <h2>PCR — Polymerase Chain Reaction</h2>
+  <div class="stepper">
+    <div class="step-tabs">
+      <button class="step-tab active" onclick="showStep(this,'pcr',0)">Overview</button>
+      <button class="step-tab" onclick="showStep(this,'pcr',1)">Step 1: Denaturation</button>
+      <button class="step-tab" onclick="showStep(this,'pcr',2)">Step 2: Annealing</button>
+      <button class="step-tab" onclick="showStep(this,'pcr',3)">Step 3: Extension</button>
+    </div>
+    <div class="card">
+      <div id="pcr-0" class="step-panel active">
+        <h3>PCR amplifies specific DNA sequences</h3>
+        <p>PCR makes millions of copies of a specific DNA region. You need: the DNA template, two primers (short DNA sequences flanking your target), free dNTPs (DNA building blocks), and Taq DNA polymerase. The process cycles through 3 temperatures repeatedly — exponential growth.</p>
+        <div class="mnemonic"><strong>🧠 "Denature → Anneal → Extend" = DAE = "Doing Actual Experiments"</strong>Each cycle doubles the amount of DNA. 30 cycles = ~1 billion copies from a single molecule.</div>
+      </div>
+      <div id="pcr-1" class="step-panel">
+        <h3>Step 1: Denaturation (~95°C)</h3>
+        <p>Heating to ~95°C breaks the hydrogen bonds between the two DNA strands, separating them into single strands. The covalent phosphodiester backbone remains intact.</p>
+        <div class="callout red">Temperature is critical — must be high enough to fully separate strands but not destroy the polymerase. This is why Taq polymerase is essential.</div>
+      </div>
+      <div id="pcr-2" class="step-panel">
+        <h3>Step 2: Annealing (~55°C)</h3>
+        <p>Cooling allows short DNA primers (designed to be complementary to the flanking sequences of your target) to hydrogen bond to the single-stranded template. Primers define what region gets amplified.</p>
+        <div class="callout amber">Primer specificity is everything — only regions flanked by both primers will be amplified. This is how PCR is a precision tool.</div>
+      </div>
+      <div id="pcr-3" class="step-panel">
+        <h3>Step 3: Extension (~72°C)</h3>
+        <p>Taq polymerase (optimal at ~72°C) synthesizes new DNA from the 3' end of each primer, reading the template 3'→5' and building 5'→3'. Each cycle doubles the DNA.</p>
+        <div class="callout green"><strong>Why Taq polymerase?</strong> It comes from <em>Thermus aquaticus</em>, a bacterium living in Yellowstone hot springs. Its polymerase is thermostable — it doesn't denature at 95°C like regular polymerases would. Without Taq, you'd need to add fresh enzyme after every denaturation step.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Gel Electrophoresis</h2>
+  <div class="card">
+    <p>Separates DNA fragments by size using an electric current through an agarose gel. DNA is negatively charged → migrates toward the positive electrode. Smaller fragments move faster and farther. Wells are at the top (negative end).</p>
+    <div class="gel-wrap">
+      <div class="gel-lane">
+        <div class="gel-lane-label">Ladder<br>(size std)</div>
+        <div class="gel-well"></div>
+        <div class="gel-band" style="height:5px;background:#6b9fd4;margin-top:8px"></div>
+        <div class="gel-band" style="height:5px;background:#6b9fd4;margin-top:12px"></div>
+        <div class="gel-band" style="height:5px;background:#6b9fd4;margin-top:18px"></div>
+        <div class="gel-band" style="height:5px;background:#6b9fd4;margin-top:24px"></div>
+        <div class="gel-band" style="height:5px;background:#6b9fd4;margin-top:30px"></div>
+        <div class="gel-legend">Size ↑</div>
+      </div>
+      <div class="gel-lane">
+        <div class="gel-lane-label">Species<br>A</div>
+        <div class="gel-well"></div>
+        <div class="gel-band" style="height:5px;background:#3dd68c;margin-top:8px"></div>
+        <div class="gel-spacer" style="height:12px"></div>
+        <div class="gel-band" style="height:5px;background:#3dd68c;margin-top:18px"></div>
+        <div class="gel-spacer" style="height:24px"></div>
+        <div class="gel-band" style="height:5px;background:#3dd68c;margin-top:30px"></div>
+      </div>
+      <div class="gel-lane">
+        <div class="gel-lane-label">Species<br>B</div>
+        <div class="gel-well"></div>
+        <div class="gel-band" style="height:5px;background:#3dd68c;margin-top:8px"></div>
+        <div class="gel-spacer" style="height:12px"></div>
+        <div class="gel-band" style="height:5px;background:#3dd68c;margin-top:18px"></div>
+        <div class="gel-spacer" style="height:24px"></div>
+        <div class="gel-band" style="height:5px;background:#3dd68c;margin-top:30px"></div>
+        <div class="gel-legend">A=B:<br>related</div>
+      </div>
+      <div class="gel-lane">
+        <div class="gel-lane-label">Species<br>C</div>
+        <div class="gel-well"></div>
+        <div class="gel-spacer" style="height:8px"></div>
+        <div class="gel-band" style="height:5px;background:#f5a623;margin-top:18px"></div>
+        <div class="gel-spacer" style="height:18px"></div>
+        <div class="gel-band" style="height:5px;background:#f5a623;margin-top:36px"></div>
+        <div class="gel-legend">C: more<br>distant</div>
+      </div>
+      <div class="gel-lane">
+        <div class="gel-lane-label">Species<br>D</div>
+        <div class="gel-well"></div>
+        <div class="gel-band" style="height:5px;background:#9b6bff;margin-top:8px"></div>
+        <div class="gel-band" style="height:5px;background:#9b6bff;margin-top:14px"></div>
+        <div class="gel-spacer" style="height:18px"></div>
+        <div class="gel-band" style="height:5px;background:#9b6bff;margin-top:48px"></div>
+      </div>
+    </div>
+    <div class="mnemonic"><strong>🧠 "Small = sprints farther from the well"</strong>More bands in common between two lanes = more evolutionarily related. Each band = a DNA fragment of a specific size. Read like a barcode for species identification.</div>
+  </div>
+
+  <h2>DNA Sequencing uses</h2>
+  <div class="card">
+    <ul style="padding-left:1.2rem;color:var(--text2);font-size:13.5px;line-height:2.2;">
+      <li>Identifying species and determining evolutionary relationships (phylogenetics)</li>
+      <li>Diagnosing genetic diseases (BRCA1/2, cystic fibrosis, etc.)</li>
+      <li>Forensic identification (crime scenes, paternity)</li>
+      <li>Tracking pathogen mutations (COVID-19 variant surveillance)</li>
+      <li>Personalized medicine — tailoring drug treatments to your genome</li>
+      <li>Agriculture — breeding disease-resistant crops</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== CODON DECODER ===== -->
+<div id="codon" class="section">
+  <div class="page-title">Codon Decoder</div>
+  <div class="page-sub">Enter any mRNA sequence to translate it. The tool finds the AUG start codon and reads until a stop codon.</div>
+
+  <div class="card">
+    <h3>Enter mRNA sequence (A, U, G, C)</h3>
+    <div class="codon-input">
+      <input type="text" id="codon-seq" placeholder="e.g. AUGCCCUUUGAA UAA" oninput="this.value=this.value.toUpperCase().replace(/[^AUGC]/g,'')"/>
+      <button onclick="translateSeq()">Translate</button>
+      <button onclick="loadExample()" style="background:var(--bg3);border:1px solid var(--border2);color:var(--text2);">Load example</button>
+    </div>
+    <div class="codon-result" id="codon-result">
+      <span style="color:var(--text3)">Enter a sequence above. The decoder will find the open reading frame (AUG start) and translate each codon.</span>
+    </div>
+    <div id="codon-stats" style="margin-top:.75rem;font-size:12px;color:var(--text3);"></div>
+  </div>
+
+  <div class="card">
+    <h3>Quick codon chart — common amino acids</h3>
+    <table>
+      <thead><tr><th>Codon</th><th>Amino Acid</th><th>Codon</th><th>Amino Acid</th><th>Codon</th><th>Amino Acid</th></tr></thead>
+      <tbody>
+        <tr><td><code>AUG</code></td><td style="color:var(--green)">Met (START)</td><td><code>UUU/UUC</code></td><td>Phe</td><td><code>GCU/GCC/GCA/GCG</code></td><td>Ala</td></tr>
+        <tr><td><code>UAA/UAG/UGA</code></td><td style="color:var(--red)">STOP</td><td><code>UUA/UUG/CUX</code></td><td>Leu</td><td><code>GGX</code></td><td>Gly</td></tr>
+        <tr><td><code>AAA/AAG</code></td><td>Lys</td><td><code>CCX</code></td><td>Pro</td><td><code>GAA/GAG</code></td><td>Glu</td></tr>
+        <tr><td><code>CGX/AGA/AGG</code></td><td>Arg</td><td><code>ACX</code></td><td>Thr</td><td><code>GAU/GAC</code></td><td>Asp</td></tr>
+        <tr><td><code>UGG</code></td><td>Trp (only 1 codon!)</td><td><code>UCX/AGU/AGC</code></td><td>Ser</td><td><code>CAU/CAC</code></td><td>His</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div id="flashcards" class="section">
+  <div class="page-title">Flashcards</div>
+  <div class="page-sub">Click any card to reveal the answer. Test yourself before the exam!</div>
+
+  <div class="flip-hint">Click a card to flip it ↻</div>
+  <div class="flip-grid" id="flip-grid"></div>
+</div>
+
+</main>
+
+<script>
+// ---- Navigation ----
+function showSection(id, bnavEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  // Sidebar highlight
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active');
+  });
+  // Bottom nav highlight + scroll into view
+  if (bnavEl) {
+    bnavEl.classList.add('active');
+    bnavEl.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    const label = bnavEl.getAttribute('data-label') || '';
+    const t = document.getElementById('mob-title');
+    if (t) t.textContent = label;
+  } else {
+    // Triggered from sidebar — sync bottom nav
+    document.querySelectorAll('.bnav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) {
+        n.classList.add('active');
+        const label = n.getAttribute('data-label') || '';
+        const t = document.getElementById('mob-title');
+        if (t) t.textContent = label;
+      }
+    });
+  }
+  window.scrollTo(0,0);
+  closeSidebar();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('active');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('active');
+}
+
+// ---- Progress bar ----
+window.addEventListener('scroll', () => {
+  const el = document.querySelector('.main');
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progress').style.width = Math.min(pct,100)+'%';
+});
+
+// ---- PCR stepper ----
+function showStep(btn, prefix, idx) {
+  btn.closest('.stepper').querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+  btn.closest('.stepper').querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(prefix+'-'+idx).classList.add('active');
+}
+
+// ---- Codon table ----
+const CODONS = {
+  'UUU':'Phe','UUC':'Phe','UUA':'Leu','UUG':'Leu','CUU':'Leu','CUC':'Leu','CUA':'Leu','CUG':'Leu',
+  'AUU':'Ile','AUC':'Ile','AUA':'Ile','AUG':'Met','GUU':'Val','GUC':'Val','GUA':'Val','GUG':'Val',
+  'UCU':'Ser','UCC':'Ser','UCA':'Ser','UCG':'Ser','CCU':'Pro','CCC':'Pro','CCA':'Pro','CCG':'Pro',
+  'ACU':'Thr','ACC':'Thr','ACA':'Thr','ACG':'Thr','GCU':'Ala','GCC':'Ala','GCA':'Ala','GCG':'Ala',
+  'UAU':'Tyr','UAC':'Tyr','UAA':'STOP','UAG':'STOP','CAU':'His','CAC':'His','CAA':'Gln','CAG':'Gln',
+  'AAU':'Asn','AAC':'Asn','AAA':'Lys','AAG':'Lys','GAU':'Asp','GAC':'Asp','GAA':'Glu','GAG':'Glu',
+  'UGU':'Cys','UGC':'Cys','UGA':'STOP','UGG':'Trp','CGU':'Arg','CGC':'Arg','CGA':'Arg','CGG':'Arg',
+  'AGU':'Ser','AGC':'Ser','AGA':'Arg','AGG':'Arg','GGU':'Gly','GGC':'Gly','GGA':'Gly','GGG':'Gly'
+};
+
+function translateSeq() {
+  const raw = document.getElementById('codon-seq').value;
+  const result = document.getElementById('codon-result');
+  const stats = document.getElementById('codon-stats');
+  if (raw.length < 3) { result.innerHTML='<span style="color:var(--red)">Sequence too short.</span>'; return; }
+  const augIdx = raw.indexOf('AUG');
+  if (augIdx === -1) { result.innerHTML='<span style="color:var(--red)">No AUG start codon found in this sequence.</span>'; return; }
+  const orf = raw.slice(augIdx);
+  let html = '';
+  let aaCount = 0;
+  let stopped = false;
+  for (let i = 0; i + 2 < orf.length; i += 3) {
+    const codon = orf.slice(i, i+3);
+    const aa = CODONS[codon] || '?';
+    if (i === 0) {
+      html += `<span class="aa-chip aa-start"><span class="codon-label">${codon}</span>Met(start)</span>`;
+      aaCount++;
+    } else if (aa === 'STOP') {
+      html += `<span class="aa-chip aa-stop"><span class="codon-label">${codon}</span>STOP</span>`;
+      stopped = true;
+      break;
+    } else {
+      html += `<span class="aa-chip"><span class="codon-label">${codon}</span>${aa}</span>`;
+      aaCount++;
+    }
+  }
+  if (!stopped) html += `<span style="color:var(--amber);font-size:12px;margin-left:6px">⚠ No stop codon found</span>`;
+  result.innerHTML = html;
+  stats.textContent = `${aaCount} amino acid${aaCount!==1?'s':''} encoded. ORF starts at position ${augIdx+1}.${stopped?'':' (no stop codon — sequence may be incomplete)'}`;
+}
+
+function loadExample() {
+  document.getElementById('codon-seq').value = 'AUGCCUUUUGAAGCCAAAUGAAAA';
+  translateSeq();
+}
+
+// ---- Flashcards ----
+const cards = [
+  ['What are Chargaff\'s rules?', 'In dsDNA: A=T (2 H-bonds), G=C (3 H-bonds). %purines = %pyrimidines.'],
+  ['What does helicase do?', 'Unwinds the double helix by breaking H-bonds at the replication fork.'],
+  ['What does ligase do?', 'Joins Okazaki fragments on the lagging strand; seals nicks in the DNA backbone.'],
+  ['Leading vs. lagging strand?', 'Leading: continuous, synthesized toward fork. Lagging: Okazaki fragments, synthesized away from fork. Both 5\'→3\'.'],
+  ['What is the template strand?', 'Also called antisense/noncoding strand. Read by RNA polymerase 3\'→5\'. Its complement becomes mRNA.'],
+  ['What is the coding strand?', 'Also called sense/nontemplate/(+) strand. Same sequence as mRNA (T→U). Contains the gene.'],
+  ['Eukaryotic RNA processing steps?', '1. 5\' methylguanosine cap. 2. Poly-A tail. 3. Splicing (introns removed, exons joined).'],
+  ['What are the 3 stop codons?', 'UAA, UAG, UGA — none code for an amino acid. They signal the ribosome to release the polypeptide.'],
+  ['What is reverse transcription?', 'Making DNA from an RNA template, done by reverse transcriptase. Found in retroviruses (HIV).'],
+  ['Lac operon: when is it ON?', 'When lactose is present AND glucose is absent. Allolactose removes repressor; CAP boosts transcription.'],
+  ['Trp operon: when is it OFF?', 'When tryptophan is abundant. Trp acts as corepressor — binds repressor → blocks operator → genes OFF.'],
+  ['What is a frameshift mutation?', 'Insertion or deletion of bases not in multiples of 3. Shifts reading frame, changing ALL downstream codons. Usually catastrophic.'],
+  ['3 types of horizontal gene transfer?', 'Transformation (takes up free DNA), Transduction (via bacteriophage), Conjugation (direct cell contact via pilus).'],
+  ['Why is Taq polymerase used in PCR?', 'From Thermus aquaticus (hot spring bacteria). Thermostable — survives 95°C denaturation step without denaturing.'],
+  ['Gel electrophoresis: which fragments move farther?', 'Small fragments move farther from the wells (less resistance). DNA is negative → moves toward positive electrode.'],
+  ['What does methylation do to gene expression?', 'Silences genes — methyl groups condense chromatin, blocking RNA polymerase access. Part of epigenetic regulation.'],
+  ['Do all cells have the same genes?', 'YES — same genome. But NO — different genes are expressed in different cell types, controlled by transcription factors.'],
+  ['What is a silent mutation?', 'A base change that codes for the same amino acid (degeneracy of genetic code). No change in protein — neutral.'],
+  ['What are plasmids?', 'Small, circular, extra-chromosomal DNA in bacteria. Often carry antibiotic resistance genes. Used as vectors in genetic engineering.'],
+  ['PCR steps in order?', 'Denaturation (95°C, separate strands) → Annealing (55°C, primers bind) → Extension (72°C, Taq builds new DNA)'],
+  ['What does topoisomerase do?', 'Relieves torsional stress and supercoiling ahead of the replication fork by cutting and rejoining DNA.'],
+  ['What is epigenetics?', 'Heritable changes in gene expression without changes to DNA sequence. Includes methylation, histone modification, etc.'],
+];
+
+const grid = document.getElementById('flip-grid');
+cards.forEach((c, i) => {
+  const div = document.createElement('div');
+  div.className = 'flip-card';
+  div.innerHTML = `
+    <div class="flip-inner">
+      <div class="flip-front">${c[0]}</div>
+      <div class="flip-back">${c[1]}</div>
+    </div>`;
+  div.onclick = () => div.classList.toggle('flipped');
+  grid.appendChild(div);
+});
+</script>
+</body>
+</html>
